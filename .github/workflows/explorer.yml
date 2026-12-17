@@ -2,8 +2,8 @@ name: Explorer
 
 # Lint, typecheck, unit tests, the translation catalogs, the Playwright smoke
 # suite (demo mode) and the production build on every PR and push, then the
-# nginx image. Branch pushes publish the image to GHCR and Docker Hub under the
-# branch name; a release tag vX.Y.Z publishes :vX.Y.Z and moves :latest to it
+# nginx image. Branch pushes publish the image to GHCR under the branch name;
+# a release tag vX.Y.Z publishes :vX.Y.Z and moves :latest to it
 # (prereleases don't). Pull requests build the image only.
 
 on:
@@ -94,13 +94,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Log in to Docker Hub
-        if: github.event_name == 'push'
-        uses: docker/login-action@v4
-        with:
-          username: ${{ secrets.DOCKER_USERNAME }}
-          password: ${{ secrets.DOCKER_PASSWORD }}
-
       - name: Log in to GHCR
         if: github.event_name == 'push'
         uses: docker/login-action@v4
@@ -120,10 +113,8 @@ jobs:
         run: |
           # Refs with slashes (feature/foo) are not valid Docker tags.
           primary=${IMAGE_TAG//\//-}
-          tags="vocdoni/davinci-explorer:${primary}"
-          tags+=$'\n'"ghcr.io/vocdoni/davinci-explorer:${primary}"
+          tags="ghcr.io/vocdoni/davinci-explorer:${primary}"
           if [[ "${primary}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            tags+=$'\n'"vocdoni/davinci-explorer:latest"
             tags+=$'\n'"ghcr.io/vocdoni/davinci-explorer:latest"
           fi
           {
