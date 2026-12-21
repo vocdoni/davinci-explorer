@@ -37,7 +37,7 @@
     "idb-keyval": "^6.2.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router": "^7.18.0",
+    "react-router": "^7.18.5",
     "viem": "^2.21.55"
   },
   "devDependencies": {
